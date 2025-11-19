@@ -1,0 +1,11 @@
+# Autoriser tous les robots à explorer le site
+User-agent: *
+Allow: /
+
+# Bloquer les dossiers techniques (si tu en as)
+Disallow: /config.contact/*
+Disallow: /404.php
+Disallow: /404
+
+# Indiquer le sitemap
+Sitemap: https://cimmob.fr/sitemap.xml

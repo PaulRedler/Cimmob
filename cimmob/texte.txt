@@ -1,0 +1,105 @@
+- changer l'affichage du plan buger
+
+- changer le petit bouton a cocher grossir sur tell
+
+- changer la confirmation de courier centrer sur tell
+
+- changer quand on regarde les site le logo ainsi que le texte
+
+
+
+
+
+
+ngrok http 8000
+
+
+A. Google Search Console
+html<!-- À ajouter dans le <head> -->
+<meta name="google-site-verification" content="VOTRE_CODE_VERIFICATION">
+Comment l'obtenir :
+
+Allez sur Google Search Console
+Ajoutez votre site cimmob.fr
+Choisissez "Balise HTML" pour la vérification
+Copiez le code fourni
+
+Pourquoi c'est crucial : Permet de surveiller votre référencement, voir les erreurs, les mots-clés...
+B. Sitemap XML
+html<!-- À ajouter dans le <head> -->
+<link rel="sitemap" href="/sitemap.xml" type="application/xml">
+Créez le fichier sitemap.xml :
+xml<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://cimmob.fr/</loc>
+        <lastmod>2025-01-27</lastmod>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://cimmob.fr/charpente.php</loc>
+        <lastmod>2025-01-27</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://cimmob.fr/isolation.php</loc>
+        <lastmod>2025-01-27</lastmod>
+        <priority>0.8</priority>
+    </url>
+    <!-- ... autres pages -->
+</urlset>
+C. Fil d'Ariane (Breadcrumbs)
+À ajouter après votre menu :
+html<nav aria-label="Fil d'Ariane" class="breadcrumbs">
+    <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <a itemprop="item" href="/">
+                <span itemprop="name">Accueil</span>
+            </a>
+            <meta itemprop="position" content="1" />
+        </li>
+        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+            <span itemprop="name">Charpentier Saint-Laurent-la-Gâtine</span>
+            <meta itemprop="position" content="2" />
+        </li>
+    </ol>
+</nav>
+D. Robots.txt
+Créez le fichier /robots.txt :
+txtUser-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://cimmob.fr/sitemap.xml
+
+# Bloquer les fichiers sensibles
+Disallow: /config/
+Disallow: /admin/
+Disallow: *.php$
+E. Métadonnées sociales manquantes
+html<!-- À ajouter dans votre <head> -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cimmob - Charpentier Couvreur Dreux">
+<meta name="twitter:description" content="Entreprise de charpente RGE...">
+<meta name="twitter:image" content="https://cimmob.fr/img/LogoSite.webp">
+
+<!-- Schema pour les avis clients -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Review",
+    "itemReviewed": {
+        "@type": "LocalBusiness",
+        "name": "Cimmob"
+    },
+    "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5"
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Client satisfait"
+    },
+    "reviewBody": "Excellent travail de charpente, équipe professionnelle"
+}
+</script>

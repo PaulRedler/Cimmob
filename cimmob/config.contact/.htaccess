@@ -1,0 +1,10 @@
+# config/.htaccess - Protection du dossier de configuration
+
+# Interdire l'accès à tous les fichiers de ce dossier
+<Files "*">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Alternative plus stricte
+# Deny from all

@@ -1,0 +1,41 @@
+# Activer la réécriture d'URL
+RewriteEngine On
+RewriteBase /
+
+# Forcer HTTPS (optionnel mais recommandé)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Exception pour les fichiers de traitement (ne pas rediriger)
+RewriteCond %{REQUEST_URI} ^/traiter_contact_secure\.php$ [NC]
+RewriteRule ^ - [L]
+
+# Rediriger les anciennes URL avec .php vers les nouvelles sans .php
+RewriteCond %{THE_REQUEST} \s/+(.+)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Réécrire les URL propres vers les fichiers .php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
+# Supprimer index.php de l'URL
+RewriteCond %{THE_REQUEST} /index\.php [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# Page d'erreur personnalisée
+ErrorDocument 404 /404.php
+
+# Réécrire les URL propres vers les fichiers .php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+
+# Supprimer index.php de l'URL
+RewriteCond %{THE_REQUEST} /index\.php [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# Page d'erreur personnalisée
+ErrorDocument 404 /404.php
